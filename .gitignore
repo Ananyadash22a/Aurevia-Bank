@@ -1,0 +1,21 @@
+# Build output
+frontend/node_modules/
+frontend/dist/
+backend/target/
+
+# Local environment and IDE files
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+.idea/
+.vscode/
+*.iml
+backend-error.txt
+**/target/
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db

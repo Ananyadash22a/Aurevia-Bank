@@ -1,0 +1,40 @@
+databases:
+  - name: aurevia-bank-db
+    plan: basic-256mb
+    databaseName: aurevia_bank
+    user: aurevia_bank
+
+services:
+  - type: web
+    name: aurevia-bank-api
+    runtime: docker
+    rootDir: backend
+    plan: starter
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: aurevia-bank-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: aurevia-bank-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: aurevia-bank-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: aurevia-bank-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: aurevia-bank-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: DDL_AUTO
+        value: validate
