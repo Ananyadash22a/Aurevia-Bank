@@ -1,6 +1,6 @@
 databases:
   - name: aurevia-bank-db
-    plan: basic-256mb
+    plan: free
     databaseName: aurevia_bank
     user: aurevia_bank
 
@@ -9,7 +9,7 @@ services:
     name: aurevia-bank-api
     runtime: docker
     rootDir: backend
-    plan: starter
+    plan: free
     healthCheckPath: /actuator/health
     envVars:
       - key: DB_HOST
